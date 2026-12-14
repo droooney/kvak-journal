@@ -1,0 +1,108 @@
+@use "@/styles/mixins" as *;
+
+.root {
+  .hidden {
+    opacity: 0;
+  }
+
+  .hoverable {
+    &.isHovered {
+      filter: brightness(themeValue(0.9, 1.2));
+    }
+  }
+
+  .textContainer {
+    @include withTransition(opacity);
+
+    color: contrast-color(var(--cell-background-color, #000));
+    cursor: var(--cursor-default);
+
+    .count {
+      @include withTransition(filter);
+
+      rect {
+        stroke: currentColor;
+        fill: transparent;
+      }
+
+      text {
+        text-anchor: middle;
+        dominant-baseline: central;
+        fill: currentColor;
+        font-size: 12px;
+        user-select: none;
+      }
+    }
+
+    .biomesOverlay {
+      pointer-events: none;
+      fill: #000c;
+    }
+
+    .biomesPool {
+      .biome {
+        @include withTransition(filter);
+
+        overflow: visible;
+
+        &.active {
+          .stroke {
+            stroke: #fffa;
+          }
+        }
+
+        &:not(.active) {
+          filter: brightness(0.4);
+        }
+
+        &.clickable {
+          cursor: var(--cursor-pointer);
+
+          &.active {
+            &:hover {
+              filter: brightness(1.2);
+            }
+          }
+
+          &:not(.active) {
+            &:hover {
+              filter: brightness(0.7);
+            }
+          }
+        }
+      }
+    }
+
+    .biomesOverlay,
+    .biomesPool {
+      @include withTransition(opacity);
+    }
+
+    &:hover {
+      .count {
+        filter: contrast(0.25);
+      }
+    }
+
+    &:not(:hover) {
+      .biomesOverlay,
+      .biomesPool {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .shadowHitBoxes {
+        pointer-events: none;
+      }
+    }
+  }
+
+  &:not(.hasOwnBiomesPool) {
+    &:not(.isHovered) {
+      .textContainer {
+        opacity: 0;
+        pointer-events: none;
+      }
+    }
+  }
+}

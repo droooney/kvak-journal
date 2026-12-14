@@ -1,0 +1,63 @@
+@mixin isMobile {
+  @media (max-width: 1024px) {
+    @content;
+  }
+}
+
+@mixin isNotMobile {
+  @media (min-width: 1025px) {
+    @content;
+  }
+}
+
+@mixin isNotDesktop {
+  @media (max-width: 1024px) {
+    @content;
+  }
+}
+
+@mixin isDesktop {
+  @media (min-width: 1025px) {
+    @content;
+  }
+}
+
+@mixin lightTheme {
+  @media (prefers-color-scheme: light) {
+    @content;
+  }
+}
+
+@mixin darkTheme {
+  @media (prefers-color-scheme: dark) {
+    @content;
+  }
+}
+
+@function themeValue($lightThemeValue, $darkThemeValue) {
+  @return var(--light-theme-any-value, $lightThemeValue) var(--dark-theme-any-value, $darkThemeValue);
+}
+
+@function adaptiveValue($mobileValue, $desktopValue) {
+  @return var(--mobile-any-value, $mobileValue) var(--desktop-any-value, $desktopValue);
+}
+
+@mixin withTransition($property: "all", $duration: 0.2s, $function: ease-in-out) {
+  transition-property: #{$property};
+  transition-duration: $duration;
+  transition-timing-function: $function;
+}
+
+@mixin overflowEllipsis() {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@mixin nonClickableContainer() {
+  pointer-events: none;
+
+  > * {
+    pointer-events: auto;
+  }
+}

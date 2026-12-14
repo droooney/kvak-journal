@@ -1,0 +1,26 @@
+{
+  "compilerOptions": {
+    "module": "preserve",
+    "target": "es2022",
+    "strict": true,
+    "outDir": "./dist",
+    "lib": ["ESNext", "DOM", "DOM.Iterable"],
+    "jsx": "react-jsx",
+    "sourceMap": true,
+    "moduleResolution": "bundler",
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "paths": {
+      "@/*": ["./*"],
+      "constants/*": ["./constants/*"],
+      "db/*": ["./prisma/*"],
+      "server": ["./server/index"],
+      "server/*": ["./server/*"],
+      "shared/*": ["./shared/*"],
+      "types/*": ["./types/*"],
+      "utilities/*": ["./utilities/*"]
+    }
+  },
+  "include": ["**/*.ts", "**/*.tsx"],
+  "exclude": ["**/node_modules/*", "**/build/*", "**/.cache/*", "**/dist/*", "tiled/**", "web/**"]
+}

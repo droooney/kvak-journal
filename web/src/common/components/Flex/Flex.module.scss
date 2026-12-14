@@ -1,0 +1,97 @@
+@layer component {
+  .direction {
+    &_row {
+      flex-direction: row;
+    }
+
+    &_rowReverse {
+      flex-direction: row-reverse;
+    }
+
+    &_column {
+      flex-direction: column;
+    }
+
+    &_columnReverse {
+      flex-direction: column-reverse;
+    }
+  }
+
+  .justifyContent {
+    &_center {
+      justify-content: center;
+    }
+
+    &_flexStart {
+      justify-content: flex-start;
+    }
+
+    &_flexEnd {
+      justify-content: flex-end;
+    }
+
+    &_spaceBetween {
+      justify-content: space-between;
+    }
+  }
+
+  .alignItems {
+    &_center {
+      align-items: center;
+    }
+
+    &_flexStart {
+      align-items: flex-start;
+    }
+
+    &_flexEnd {
+      align-items: flex-end;
+    }
+
+    &_stretch {
+      align-items: stretch;
+    }
+
+    &_baseline {
+      align-items: baseline;
+    }
+  }
+
+  .wrap {
+    &_wrap {
+      flex-wrap: wrap;
+    }
+
+    &_nowrap {
+      flex-wrap: nowrap;
+    }
+  }
+
+  .childMinSize {
+    &_0 {
+      &.direction {
+        &_row,
+        &_rowReverse {
+          > * {
+            min-width: 0;
+          }
+        }
+
+        &_column,
+        &_columnReverse {
+          > * {
+            min-height: 0;
+          }
+        }
+      }
+    }
+  }
+
+  .root {
+    display: flex;
+
+    &.inline {
+      display: inline-flex;
+    }
+  }
+}

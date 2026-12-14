@@ -1,0 +1,19 @@
+@use "@/styles/mixins" as *;
+
+.root {
+  flex-grow: 1;
+
+  .gallery {
+    gap: adaptiveValue(8px, 16px);
+
+    img {
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+    }
+  }
+
+  .actions {
+    margin-top: auto;
+  }
+}

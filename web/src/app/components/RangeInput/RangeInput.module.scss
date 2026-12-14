@@ -1,0 +1,46 @@
+@use "@/styles/mixins" as *;
+
+.root {
+  @include withTransition(filter);
+
+  width: 100%;
+  height: 24px;
+  display: grid;
+  position: relative;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  cursor: var(--cursor-pointer);
+
+  &:hover {
+    filter: brightness(themeValue(0.9, 1.2));
+  }
+
+  .scale,
+  .value {
+    grid-area: 1 / 1;
+  }
+
+  .scale {
+    width: 100%;
+    height: 100%;
+    position: relative;
+
+    &::after {
+      content: '';
+      width: calc(100% * var(--range-relative-value));
+      height: 100%;
+      position: absolute;
+      top: 0;
+      left: 0;
+      background-color: var(--surface-active);
+    }
+  }
+
+  .value {
+    align-self: center;
+    justify-self: center;
+    z-index: 1;
+    user-select: none;
+    pointer-events: none;
+  }
+}

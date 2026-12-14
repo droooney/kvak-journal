@@ -1,0 +1,24 @@
+generator client {
+  provider = "prisma-client"
+  output   = "./generated"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model KvakJournalLevelData {
+  telegramUserId Int
+  levelId        String
+  isSolved       Boolean @default(false)
+
+  @@unique([telegramUserId, levelId])
+}
+
+model KvakJournalSetData {
+  telegramUserId Int
+  setId          String
+  isAttempted    Boolean @default(false)
+
+  @@unique([telegramUserId, setId])
+}

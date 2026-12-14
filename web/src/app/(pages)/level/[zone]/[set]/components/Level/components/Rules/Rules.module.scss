@@ -1,0 +1,50 @@
+.root {
+  .withError {
+    border-radius: 8px;
+    outline: 2px solid var(--error);
+    outline-offset: 4px;
+  }
+
+  .animalRules {
+    border-radius: 8px;
+
+    .animal {
+      --animal-size: 32px;
+
+      width: var(--animal-size);
+      height: var(--animal-size);
+
+      .image {
+        width: 100%;
+        height: auto;
+        transform: scale(1.33);
+        user-select: none;
+        pointer-events: none;
+      }
+    }
+  }
+
+  .biomeRules {
+    border-radius: 8px;
+
+    .biome {
+      --biome-size: 32px;
+
+      width: var(--biome-size);
+      height: var(--biome-size);
+      overflow: hidden;
+      border-radius: 8px;
+
+      &.any {
+        border: 1px solid var(--text);
+      }
+
+      .image {
+        width: 100%;
+        height: auto;
+        user-select: none;
+        pointer-events: none;
+      }
+    }
+  }
+}

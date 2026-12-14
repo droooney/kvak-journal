@@ -1,0 +1,57 @@
+@use "@/styles/mixins" as *;
+
+@layer component {
+  .root {
+    @include withTransition("background-color");
+
+    height: var(--button-height);
+    padding: 0 10px;
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: var(--button-font-size);
+    border: var(--button-size, 0px) solid var(--button-border-color, transparent);
+    background-color: var(--button-background-color);
+    color: var(--button-color);
+    cursor: var(--cursor-pointer);
+
+    &:disabled {
+      cursor: var(--cursor-not-allowed);
+    }
+
+    &:hover {
+      background-color: var(--button-hover-bacground-color);
+    }
+
+    &.variant {
+      &_primary {
+        --button-background-color: var(--primary);
+        --button-hover-bacground-color: var(--primary-hover);
+        --button-color: var(--button-text);
+      }
+
+      &_outlined {
+        --button-size: 1px;
+        --button-background-color: var(--surface);
+        --button-hover-bacground-color: var(--surface-hover);
+        --button-border-color: var(--primary);
+        --button-color: var(--text);
+      }
+    }
+
+    &.size {
+      &_small {
+        --button-height: 28px;
+        --button-font-size: 14px;
+      }
+
+      &_medium {
+        --button-height: 40px;
+        --button-font-size: 16px;
+      }
+    }
+  }
+}

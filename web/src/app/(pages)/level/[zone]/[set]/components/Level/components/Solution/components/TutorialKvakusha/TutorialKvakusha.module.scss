@@ -1,0 +1,168 @@
+@use "@/styles/mixins" as *;
+
+.root {
+  --kvakusha-aspect-ratio: 579 / 775;
+  --kvakusha-width: calc(var(--kvakusha-height) * var(--kvakusha-aspect-ratio));
+
+  position: fixed;
+  user-select: none;
+
+  @include isMobile {
+    --kvakusha-height: 100px;
+  }
+
+  @include isDesktop {
+    --kvakusha-height: 200px;
+  }
+
+  .kvakusha {
+    anchor-name: --kvakusha;
+    position: fixed;
+    width: var(--kvakusha-width);
+    height: var(--kvakusha-height);
+    transform: translate(-50%, -50%);
+    filter: drop-shadow(0px 0px 15px #000);
+
+    @include isMobile {
+      left: 50%;
+    }
+
+    @include isDesktop {
+      top: var(--kvakusha-y);
+      left: var(--kvakusha-x);
+    }
+  }
+
+  .textBox {
+    --bubble-one-size: 12px;
+    --bubble-one-side-top-offset: -5px;
+    --bubble-one-side-offset: -22px;
+    --bubble-two-size: 8px;
+    --bubble-two-side-top-offset: -10px;
+    --bubble-two-side-offset: -40px;
+
+    position: fixed;
+    max-width: 350px;
+    padding: 12px 20px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    background-color: var(--surface);
+    box-shadow: 0 0 20px 20px #0002;
+
+    @include isMobile {
+      width: 100%;
+    }
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      width: var(--bubble-size);
+      height: var(--bubble-size);
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+    }
+
+    &::before {
+      --bubble-size: var(--bubble-one-size);
+
+      inset: var(--bubble-one-inset);
+    }
+
+    &::after {
+      --bubble-size: var(--bubble-two-size);
+
+      inset: var(--bubble-two-inset);
+    }
+  }
+
+  @include isMobile {
+    &:not(.isGridActive) {
+      .kvakusha {
+        top: 350px;
+      }
+    }
+
+    &.isGridActive {
+      .kvakusha {
+        bottom: -40px;
+      }
+    }
+
+    .textBox {
+      --bubble-one-inset: auto auto -20px calc(50% - var(--bubble-one-size) / 2);
+      --bubble-two-inset: auto auto -35px calc(50% - var(--bubble-two-size) / 2);
+
+      left: calc(anchor(--kvakusha left) + anchor-size(--kvakusha width) / 2);
+      bottom: calc(anchor(--kvakusha top) + 30px);
+      transform: translateX(-50%);
+    }
+  }
+
+  @include isDesktop {
+    &.position {
+      &_left-bottom {
+        .textBox {
+          --bubble-one-inset: var(--bubble-one-side-top-offset) var(--bubble-one-side-offset) auto auto;
+          --bubble-two-inset: var(--bubble-two-side-top-offset) var(--bubble-two-side-offset) auto auto;
+
+          right: calc(anchor(--kvakusha left) + 40px);
+          top: calc(anchor(--kvakusha bottom) - anchor-size(--kvakusha height) / 2);
+        }
+      }
+
+      &_right-bottom {
+        .textBox {
+          --bubble-one-inset: var(--bubble-one-side-top-offset) auto auto var(--bubble-one-side-offset);
+          --bubble-two-inset: var(--bubble-two-side-top-offset) auto auto var(--bubble-two-side-offset);
+
+          left: calc(anchor(--kvakusha right) + 40px);
+          top: calc(anchor(--kvakusha bottom) - anchor-size(--kvakusha height) / 2);
+        }
+      }
+
+      &_bottom-left {
+        .textBox {
+          --bubble-one-inset: -18px calc(var(--kvakusha-width) * 0.2) auto auto;
+          --bubble-two-inset: -25px calc(var(--kvakusha-width) * 0.35) auto auto;
+
+          right: calc(anchor(--kvakusha right));
+          top: calc(anchor(--kvakusha bottom) + 20px);
+        }
+      }
+
+      &_bottom-middle {
+        .textBox {
+          --bubble-one-inset: -20px auto auto calc(50% - var(--bubble-one-size) / 2);
+          --bubble-two-inset: -35px auto auto calc(50% - var(--bubble-two-size) / 2);
+
+          left: calc(anchor(--kvakusha left) + anchor-size(--kvakusha width) / 2);
+          top: calc(anchor(--kvakusha bottom) + 30px);
+          transform: translateX(-50%);
+        }
+      }
+
+      &_bottom-right {
+        .textBox {
+          --bubble-one-inset: -18px auto auto calc(var(--kvakusha-width) * 0.2);
+          --bubble-two-inset: -25px auto auto calc(var(--kvakusha-width) * 0.35);
+
+          left: calc(anchor(--kvakusha left));
+          top: calc(anchor(--kvakusha bottom) + 20px);
+        }
+      }
+
+      &_top-middle {
+        .textBox {
+          --bubble-one-inset: auto auto -20px calc(50% - var(--bubble-one-size) / 2);
+          --bubble-two-inset: auto auto -35px calc(50% - var(--bubble-two-size) / 2);
+
+          left: calc(anchor(--kvakusha left) + anchor-size(--kvakusha width) / 2);
+          bottom: calc(anchor(--kvakusha top) + 30px);
+          transform: translateX(-50%);
+        }
+      }
+    }
+  }
+}

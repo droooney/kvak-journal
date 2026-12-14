@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="6" height="4" tilewidth="200" tileheight="200" infinite="1" nextlayerid="7" nextobjectid="1">
+ <editorsettings>
+  <chunksize width="12" height="7"/>
+ </editorsettings>
+ <properties>
+  <property name="difficulty" type="int" value="3"/>
+  <property name="level" type="int" value="2"/>
+  <property name="set" type="int" value="1"/>
+  <property name="zone" type="int" value="5"/>
+ </properties>
+ <tileset firstgid="1" source="../../Tilesets/Biomes.tsx"/>
+ <tileset firstgid="13" source="../../Tilesets/Animals.tsx"/>
+ <layer id="6" name="Biomes" width="6" height="4">
+  <data encoding="csv">
+   <chunk x="0" y="0" width="12" height="7">
+0,0,0,0,0,0,0,0,0,0,0,1,
+0,0,0,0,0,0,0,0,0,0,0,2,
+0,0,0,0,0,0,0,0,0,0,0,3,
+0,0,0,0,0,0,0,0,0,0,0,4,
+0,0,0,0,0,0,0,0,0,0,0,8,
+0,0,0,0,0,0,0,0,0,0,0,5,
+0,0,0,0,0,0,0,0,0,0,0,6
+</chunk>
+  </data>
+ </layer>
+ <layer id="1" name="Background" width="6" height="4">
+  <data encoding="csv">
+   <chunk x="0" y="0" width="12" height="7">
+0,0,9,9,9,9,9,9,9,9,0,0,
+0,0,9,9,9,9,9,0,0,9,0,0,
+9,9,9,9,9,9,9,0,0,9,0,0,
+9,0,0,9,9,9,9,9,9,9,0,0,
+9,0,0,9,9,9,9,9,0,0,0,0,
+9,9,9,9,9,9,9,9,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0
+</chunk>
+  </data>
+ </layer>
+ <layer id="4" name="Animals" width="6" height="4">
+  <data encoding="csv">
+   <chunk x="0" y="0" width="12" height="7">
+0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,20,21,16,19,16,0,0,0,0,0,
+0,0,0,0,0,0,14,0,0,0,0,0,
+0,0,0,15,19,14,16,19,15,0,0,0,
+13,0,0,17,0,17,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0
+</chunk>
+  </data>
+ </layer>
+</map>

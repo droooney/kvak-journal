@@ -1,0 +1,9 @@
+@use "@/styles/mixins" as *;
+
+.root {
+  .mobileWarning {
+    @include isDesktop {
+      display: none;
+    }
+  }
+}

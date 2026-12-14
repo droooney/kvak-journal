@@ -1,0 +1,32 @@
+@use "@/styles/mixins" as *;
+
+.root {
+  .settingRow {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    align-items: center;
+
+    &.desktopOnly {
+      @include isMobile {
+        display: none;
+      }
+    }
+
+    .settingValue {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+
+      .optionsSlider,
+      .rangeInput {
+        width: adaptiveValue(130px, 200px);
+      }
+
+      .rangeValue {
+        width: 30px;
+        text-align: right;
+      }
+    }
+  }
+}

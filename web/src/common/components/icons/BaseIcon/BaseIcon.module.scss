@@ -1,0 +1,74 @@
+@use "@/styles/mixins" as *;
+
+.root {
+  --_icon-color: var(--icon-color, currentColor);
+  --_icon-hover-color: var(--icon-hover-color, var(--_icon-color));
+  --_icon-size: var(--icon-size, 24px);
+
+  flex-grow: 0;
+  flex-shrink: 0;
+  min-width: var(--_icon-size);
+  width: var(--_icon-size);
+  min-height: var(--_icon-size);
+  height: var(--_icon-size);
+  outline-style: none;
+
+  &.interactable {
+    @include withTransition("fill, stroke");
+  }
+
+  &:not(.interactable) {
+    pointer-events: none;
+  }
+
+  &.clickable {
+    cursor: var(--cursor-pointer);
+
+    &:focus-visible {
+      outline: 1px solid;
+    }
+  }
+
+  &.type {
+    &_fill {
+      fill: var(--_icon-color);
+      stroke: none;
+
+      &:hover {
+        fill: var(--_icon-hover-color);
+      }
+    }
+
+    &_stroke {
+      fill: none;
+      stroke: var(--_icon-color);
+
+      &:hover {
+        stroke: var(--_icon-hover-color);
+      }
+    }
+
+    &_fillAndStroke {
+      fill: none;
+      stroke: none;
+
+      [data-fill] {
+        fill: var(--_icon-color);
+      }
+
+      [data-stroke] {
+        stroke: var(--_icon-color);
+      }
+
+      &:hover {
+        [data-fill] {
+          fill: var(--_icon-hover-color);
+        }
+
+        [data-stroke] {
+          stroke: var(--_icon-hover-color);
+        }
+      }
+    }
+  }
+}

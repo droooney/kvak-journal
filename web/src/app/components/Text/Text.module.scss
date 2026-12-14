@@ -1,0 +1,137 @@
+@use "@/styles/mixins" as *;
+
+.type {
+  &_h2 {
+    --font-size: 28px;
+    --font-weight: 500;
+  }
+
+  &_h3 {
+    --font-size: 24px;
+    --font-weight: 500;
+  }
+
+  &_h4 {
+    --font-size: 20px;
+    --font-weight: 500;
+  }
+
+  &_h5 {
+    --font-size: 16px;
+    --font-weight: 500;
+  }
+
+  &_r1 {
+    --font-size: 20px;
+    --font-weight: 400;
+  }
+
+  &_r2 {
+    --font-size: 18px;
+    --font-weight: 400;
+  }
+
+  &_r3 {
+    --font-size: 16px;
+    --font-weight: 400;
+  }
+
+  &_r4 {
+    --font-size: 14px;
+    --font-weight: 400;
+  }
+
+  &_r5 {
+    --font-size: 12px;
+    --font-weight: 400;
+  }
+}
+
+.align {
+  &_left {
+    text-align: left;
+  }
+
+  &_center {
+    text-align: center;
+  }
+
+  &_right {
+    text-align: right;
+  }
+}
+
+.whiteSpace {
+  &_normal {
+    white-space: normal;
+  }
+
+  &_pre {
+    white-space: pre;
+  }
+
+  &_preWrap {
+    white-space: pre-wrap;
+  }
+
+  &_nowrap {
+    white-space: nowrap;
+  }
+}
+
+.transform {
+  &_none {
+    text-transform: none
+  }
+
+  &_capitalize {
+    text-transform: capitalize;
+  }
+
+  &_lowercase {
+    text-transform: lowercase;
+  }
+
+  &_uppercase {
+    text-transform: uppercase;
+  }
+}
+
+.fontStyle {
+  &_italic {
+    font-style: italic;
+  }
+}
+
+.color {
+  &_gradientBlue {
+    background-image: var(--gradient-blue);
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+.lineClamp {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--line-clamp);
+}
+
+.oneLine {
+  white-space: nowrap;
+}
+
+.withEllipsis {
+  @include overflowEllipsis();
+}
+
+.root {
+  margin: 0;
+  font-family: inherit;
+  font-size: var(--font-size);
+  font-weight: var(--font-weight);
+
+  &.isMono {
+    font-family: monospace;
+  }
+}

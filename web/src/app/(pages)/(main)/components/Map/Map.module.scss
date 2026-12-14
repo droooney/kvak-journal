@@ -1,0 +1,122 @@
+@use "@/styles/mixins" as *;
+
+.root {
+  @include isMobile {
+    --action-size: 48px;
+  }
+
+  @include isDesktop {
+    --action-size: 60px;
+  }
+
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+
+  .mapContainer {
+    flex-grow: 1;
+    position: relative;
+
+    .map {
+      flex-grow: 1;
+      touch-action: none;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      cursor: var(--cursor-grab);
+
+      &.grabbed {
+        cursor: var(--cursor-grabbing);
+      }
+
+      .zone {
+        &.hidden {
+          opacity: 0;
+          pointer-events: none;
+        }
+
+        .set {
+          --circle-color: #666;
+
+          &.isAvailable {
+            --circle-color: #3f83d6;
+          }
+
+          &.isAttempted {
+            --circle-color: #fa0;
+          }
+
+          &.isSolved {
+            --circle-color: #080;
+          }
+
+          > circle {
+            @include withTransition(filter);
+
+            fill: var(--circle-color);
+            filter: brightness(1) drop-shadow(0px 0px 8px #000);
+            cursor: var(--cursor-pointer);
+
+            &:hover {
+              filter: brightness(1.2) drop-shadow(0px 0px 4px #000);
+            }
+          }
+
+          > text {
+            text-anchor: middle;
+            dominant-baseline: central;
+            fill: contrast-color(var(--circle-color));
+            pointer-events: none;
+          }
+        }
+      }
+    }
+
+    .info {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      z-index: 1;
+      padding: 8px 16px 8px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+    }
+
+    .actions {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      z-index: 1;
+
+      .action {
+        @include withTransition();
+
+        --icon-size: calc(0.5 * var(--action-size));
+
+        width: var(--action-size);
+        height: var(--action-size);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 8px;
+        border: 1px solid #000;
+        background-color: var(--surface);
+        color: var(--text);
+
+        &[disabled] {
+          background-color: var(--surface-disabled);
+          color: var(--text-muted);
+          cursor: var(--cursor-not-allowed);
+        }
+
+        &:not([disabled]) {
+          cursor: var(--cursor-pointer);
+
+          &:hover {
+            background-color: var(--surface-hover);
+          }
+        }
+      }
+    }
+  }
+}

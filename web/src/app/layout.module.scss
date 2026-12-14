@@ -1,0 +1,161 @@
+@use "@/styles/mixins" as *;
+
+.root {
+  --cursor-default: url("../../public/assets/cursors/cursor_none.png") 10 4, default;
+  --cursor-pointer: url("../../public/assets/cursors/hand_point.png") 8 2, pointer;
+  --cursor-not-allowed: url("../../public/assets/cursors/cursor_disabled.png") 1 1, not-allowed;
+  --cursor-grab: url("../../public/assets/cursors/hand_open.png") 12 2, grab;
+  --cursor-grabbing: url("../../public/assets/cursors/hand_closed.png") 12 2, grabbing;
+  --cursor-brush: url("../../public/assets/cursors/drawing_brush.png") 4 4, pointer;
+  --cursor-eraser: url("../../public/assets/cursors/drawing_eraser.png") 4 4, pointer;
+
+  --outline-active-color: #d818a3;
+
+  @include isMobile {
+    --desktop-any-value: ;
+  }
+
+  @include isDesktop {
+    --mobile-any-value: ;
+  }
+
+  background: var(--background);
+  cursor: var(--cursor-default);
+
+  input[type="checkbox"],
+  input[type="range"] {
+    margin: 0;
+
+    &:disabled {
+      cursor: var(--cursor-not-allowed);
+    }
+
+    &:not(:disabled) {
+      cursor: var(--cursor-pointer);
+    }
+  }
+
+  input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+  }
+
+  ul {
+    margin: 0;
+    padding-left: 32px;
+  }
+
+  .background {
+    position: absolute;
+    inset: 0;
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
+    filter: contrast(0.6) brightness(0.6);
+    pointer-events: none;
+  }
+
+  .content {
+    position: relative;
+    min-height: 100%;
+    z-index: 1;
+    color: var(--text);
+  }
+
+  @mixin lightThemeStyles {
+    --dark-theme-any-value: ;
+
+    --primary: #22C55E;
+    --primary-hover: #16A34A;
+
+    --background: #FFFFFF;
+    --surface: #F7FEE7;
+    --surface-hover: #BEF264;
+    --surface-active: #65A30D;
+    --surface-disabled: #E5E7D4;
+    --border: #A3C96B;
+
+    --text: #142A16;
+    --text-muted: #647A60;
+    --button-text: #F0FDF4;
+
+    --icon-hover: #16A34A;
+
+    --error: #DC2626;
+    --error-hover: #B91C1C;
+    --error-light: #FEF2F2;
+    --error-border: #FECACA;
+  }
+
+  @mixin darkThemeStyles {
+    --light-theme-any-value: ;
+
+    --primary: #4ADE80;
+    --primary-hover: #86EFAC;
+
+    --background: #07130B;
+    --surface: #102117;
+    --surface-hover: #1B3524;
+    --surface-active: #315C3B;
+    --surface-disabled: #1B2A20;
+    --border: #456B4B;
+
+    --text: #F0FDF4;
+    --text-muted: #9CB5A0;
+    --button-text: #142A16;
+
+    --icon-hover: #86EFAC;
+
+    --error: #F87171;
+    --error-hover: #EF4444;
+    --error-light: #2B1518;
+    --error-border: #7F1D1D;
+  }
+
+  &.theme {
+    &_system {
+      @include lightTheme {
+        @include lightThemeStyles();
+      }
+
+      @include darkTheme {
+        @include darkThemeStyles();
+      }
+
+      color-scheme: light dark;
+    }
+
+    &_light {
+      @include lightThemeStyles();
+
+      color-scheme: only light;
+    }
+
+    &_dark {
+      @include darkThemeStyles();
+
+      color-scheme: only dark;
+    }
+  }
+}
+
+@font-face {
+  font-family: 'Alexander';
+  src: url('../../public/assets/fonts/Alexander.ttf');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Manrope';
+  src: url('../../public/assets/fonts/Manrope-Regular.ttf');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Manrope';
+  src: url('../../public/assets/fonts/Manrope-Medium.ttf');
+  font-weight: 400;
+  font-display: swap;
+}

@@ -1,0 +1,617 @@
+@use "@/styles/mixins" as *;
+
+@layer component {
+  .root {
+    --side-padding: 20px;
+    --tutorial-overlay-z-index: 100;
+    --above-tutorial-overlay-z-index: calc(var(--tutorial-overlay-z-index) + 1);
+    --tutorial-focus-animation: 0.6s ease-in-out infinite;
+    --tutorial-focus-outline-width: 3px;
+    --tutorial-focus-outline-color: var(--outline-active-color);
+
+    flex-grow: 1;
+    width: 100vw;
+    height: 100dvh;
+    overflow: hidden;
+    display: grid;
+    -webkit-tap-highlight-color: transparent;
+
+    &.hasHoverAction {
+      cursor: var(--cursor-pointer);
+    }
+
+    &.draw {
+      cursor: var(--cursor-brush);
+    }
+
+    &.erase {
+      cursor: var(--cursor-eraser);
+    }
+
+    > * {
+      min-width: 0;
+      min-height: 0;
+    }
+
+    @include isMobile {
+      grid-template:
+      "grid" 1fr
+      "left" min-content
+      "right" min-content
+      / 1fr;
+    }
+
+    @include isDesktop {
+      grid-template:
+      "left grid right" 1fr
+      / 1fr 3fr 1fr;
+    }
+
+    .background {
+      position: absolute;
+      inset: 0;
+      object-fit: cover;
+      width: 100%;
+      height: 100%;
+      filter: contrast(0.6) brightness(0.6);
+      pointer-events: none;
+    }
+
+    .card {
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      border-radius: 12px;
+      background-color: var(--surface);
+      box-shadow: 0 5px 15px 20px #0001;
+    }
+
+    .left {
+      --square-grid-gap: 8px;
+
+      grid-area: left;
+
+      @include isMobile {
+        align-items: center;
+        padding: 0 var(--side-padding);
+        padding-bottom: 20px;
+        gap: 16px;
+      }
+
+      @include isDesktop {
+        padding-left: var(--side-padding);
+        gap: 40px;
+      }
+
+      @mixin gridSquare {
+        width: var(--grid-square-size);
+        height: var(--grid-square-size);
+        border-radius: 8px;
+        border: 1px solid #000;
+        box-shadow: 0 0 4px 4px #0002;
+      }
+
+      .backButton {
+        z-index: var(--above-tutorial-overlay-z-index);
+
+        @include isMobile {
+          display: none !important;
+        }
+
+        @include isDesktop {
+          width: calc(2 * var(--grid-square-size) + var(--square-grid-gap));
+        }
+      }
+
+      .buttons {
+        max-width: 100%;
+        border-radius: 8px;
+
+        @include isMobile {
+          --grid-square-size: 9vw;
+
+          align-items: center;
+          gap: 16px;
+        }
+
+        @include isDesktop {
+          --grid-square-size: 48px;
+
+          gap: 40px;
+        }
+
+        .squaresGrid {
+          display: grid;
+          gap: var(--square-grid-gap);
+
+          @include isMobile {
+            max-width: 100%;
+            grid-auto-flow: column;
+            grid-auto-columns: min-content;
+            justify-content: center;
+            justify-items: center;
+          }
+
+          @include isDesktop {
+            grid-template-columns: repeat(4, auto);
+          }
+
+          .hint {
+            @include withTransition();
+
+            width: max-content;
+            max-width: 240px;
+            padding: 4px 8px;
+            border-radius: 4px;
+            border: 1px solid #000;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0;
+            pointer-events: none;
+            background: var(--surface);
+            z-index: 1;
+            text-align: center;
+            box-shadow: 0 0 2px 20px #00000004;
+
+            @include isMobile {
+              bottom: calc(100% + 8px);
+            }
+
+            @include isDesktop {
+              top: calc(100% + 8px);
+            }
+
+            svg {
+              vertical-align: text-bottom;
+            }
+          }
+        }
+
+        .biomes {
+          border-radius: 8px;
+
+          .biome {
+            position: relative;
+            border-radius: 8px;
+
+            .imageContainer {
+              @include gridSquare();
+              @include withTransition();
+
+              overflow: hidden;
+              outline: 3px solid transparent;
+
+              .image {
+                @include withTransition();
+
+                width: 100%;
+                height: auto;
+                filter: brightness(0.75);
+                pointer-events: none;
+                user-select: none;
+              }
+
+              &.active {
+                border-color: var(--outline-active-color);
+                outline-color: var(--outline-active-color);
+
+                .image {
+                  filter: brightness(1);
+                }
+              }
+
+              &.clickable {
+                cursor: var(--cursor-pointer);
+
+                &:hover {
+                  .image {
+                    filter: brightness(1);
+                  }
+                }
+              }
+
+              &:hover {
+                ~ .hint {
+                  opacity: 1;
+                }
+              }
+            }
+          }
+        }
+
+        .colors {
+          border-radius: 8px;
+
+          .color {
+            @include gridSquare();
+            @include withTransition();
+
+            --icon-size: calc(0.4 * var(--grid-square-size));
+
+            display: flex;
+            align-items: start;
+            justify-content: end;
+            background-color: var(--color);
+            color: contrast-color(var(--color));
+            filter: brightness(0.75);
+            outline: 3px solid transparent;
+
+            &.active {
+              border-color: var(--outline-active-color);
+              outline-color: var(--outline-active-color);
+              filter: brightness(1);
+            }
+
+            &.clickable {
+              cursor: var(--cursor-pointer);
+
+              &:hover {
+                filter: brightness(1);
+              }
+            }
+
+            .editIconContainer {
+              position: relative;
+
+              .editIcon {
+                @include withTransition();
+              }
+
+              input {
+                position: absolute;
+                left: 0;
+                bottom: -2px;
+                width: 0;
+                height: 0;
+                opacity: 0;
+                pointer-events: none;
+              }
+            }
+
+            &:not(.active):not(:hover) {
+              .editIcon {
+                opacity: 0;
+                pointer-events: none;
+              }
+            }
+          }
+        }
+
+        .actions {
+          .actionContainer {
+            position: relative;
+            border-radius: 8px;
+
+            &.isMobileOnly {
+              @include isDesktop {
+                display: none;
+              }
+            }
+
+            &.isDesktopOnly {
+              @include isMobile {
+                display: none;
+              }
+            }
+
+            &[data-action-type="settings"],
+            &[data-action-type="help"] {
+              //z-index: var(--above-tutorial-overlay-z-index);
+            }
+
+            .action {
+              @include gridSquare();
+              @include withTransition();
+
+              --icon-size: calc(0.5 * var(--grid-square-size));
+
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              background-color: var(--surface);
+              color: var(--text);
+
+              &[disabled] {
+                background-color: var(--surface-disabled);
+                color: var(--text-muted);
+                cursor: var(--cursor-not-allowed);
+              }
+
+              &.active {
+                background-color: var(--surface-active);
+              }
+
+              &.clickable {
+                cursor: var(--cursor-pointer);
+
+                &:not(.active) {
+                  &:hover {
+                    background-color: var(--surface-hover);
+                  }
+                }
+              }
+
+              &:hover {
+                ~ .hint {
+                  opacity: 1;
+                }
+              }
+            }
+
+            .actionCount {
+              @include isMobile {
+                --font-size: 12px;
+              }
+
+              @include isDesktop {
+                --font-size: 16px;
+              }
+
+              position: absolute;
+              inset: 0 0 auto auto;
+              width: auto;
+              height: adaptiveValue(20px, 24px);
+              aspect-ratio: 1 / 1;
+              text-align: center;
+              transform: translate(25%, -25%);
+              border-radius: 50%;
+              background-color: var(--outline-active-color);
+              color: contrast-color(var(--outline-active-color));
+              border: 1px solid #000;
+              pointer-events: none;
+            }
+          }
+        }
+      }
+    }
+
+    .gridContainer {
+      --round-step: 1px;
+
+      grid-area: grid;
+      width: 100%;
+      height: 100%;
+
+      .grid {
+        width: auto;
+        height: auto;
+        max-width: calc(round(down, 100% - 2 * var(--side-padding), calc(var(--grid-width) * var(--round-step))));
+        max-height: calc(round(down, 100% - 80px, calc(var(--grid-height) * var(--round-step))));
+        filter: drop-shadow(0px 0px 15px #000);
+        touch-action: pinch-zoom;
+      }
+
+      .areaInfo {
+        position: fixed;
+        top: calc(var(--cursor-position-y) + 24px);
+        left: calc(var(--cursor-position-x) + 24px);
+        padding: 8px 16px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background-color: var(--surface);
+        z-index: calc(var(--above-tutorial-overlay-z-index) + 1);
+        box-shadow: 0 0 20px 20px #0002;
+      }
+    }
+
+    .right {
+      grid-area: right;
+
+      @include isMobile {
+        padding: 0 var(--side-padding);
+        padding-bottom: 20px;
+      }
+
+      @include isDesktop {
+        gap: 40px;
+        padding: 40px var(--side-padding) 40px 0;
+      }
+
+      .levelsAndBackButton {
+        flex-shrink: 0;
+
+        @include isMobile {
+          align-items: center;
+          justify-content: space-between;
+        }
+
+        @include isDesktop {
+          justify-content: center;
+        }
+
+        .backButton {
+          z-index: var(--above-tutorial-overlay-z-index);
+
+          @include isDesktop {
+            display: none;
+          }
+        }
+
+        .levels {
+          padding: 8px;
+          border-radius: 8px;
+
+          .level {
+            @include withTransition(filter);
+
+            --level-color: #666;
+            --active-level-size: calc(var(--level-size) * 1.2);
+
+            @include isMobile {
+              --level-size: 48px;
+            }
+
+            @include isDesktop {
+              --level-size: 60px;
+            }
+
+            width: var(--level-size);
+            height: var(--level-size);
+            border-radius: 50%;
+            border: 1px solid #000;
+            background-color: var(--level-color);
+            color: contrast-color(var(--level-color));
+            filter: brightness(1) drop-shadow(0px 0px 8px #000);
+            user-select: none;
+
+            .number {
+              --font-weight: 500;
+
+              @include isMobile {
+                --font-size: 16px;
+              }
+
+              @include isDesktop {
+                --font-size: 20px;
+              }
+            }
+
+            .difficulty {
+              @include isMobile {
+                --font-size: 12px;
+                --icon-size: 12px;
+              }
+
+              @include isDesktop {
+                --font-size: 16px;
+                --icon-size: 16px;
+              }
+
+              margin-right: adaptiveValue(-4px, -8px);
+              opacity: 0.5;
+            }
+
+            &.active {
+              transform: scale(calc(var(--active-level-size) / var(--level-size)));
+            }
+
+            &.isAttempted {
+              --level-color: #fa0;
+            }
+
+            &.isSolved {
+              --level-color: #080;
+            }
+
+            &:not(.hasAccessToLevel) {
+              cursor: var(--cursor-not-allowed);
+            }
+
+            &.hasAccessToLevel {
+              cursor: var(--cursor-pointer);
+
+              &:hover {
+                filter: brightness(1.2) drop-shadow(0px 0px 4px #000);
+              }
+            }
+          }
+        }
+      }
+
+      .rulesCard {
+        //z-index: var(--above-tutorial-overlay-z-index);
+
+        .rules {
+          flex-grow: 1;
+          max-height: 720px;
+          overflow: auto;
+          margin: 0 -8px;
+          padding: 8px 16px;
+        }
+
+        @include isMobile {
+          display: none;
+        }
+      }
+
+      .controlsCard {
+        @include isMobile {
+          display: none;
+        }
+
+        .controls {
+          overflow: auto;
+          margin: 0 -8px;
+          padding: 8px 16px;
+
+          svg {
+            vertical-align: text-bottom;
+          }
+        }
+      }
+    }
+
+    .tutorialOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: var(--tutorial-overlay-z-index);
+      background-color: themeValue(#000b, #000d);
+    }
+
+    .tutorialKvakusha {
+      z-index: calc(var(--above-tutorial-overlay-z-index) + 100);
+    }
+  }
+}
+
+@layer override {
+  .activeForTutorial {
+    z-index: var(--above-tutorial-overlay-z-index);
+  }
+
+  .focusedForTutorial {
+    --focus-outline-min-offset: 4px;
+    --focus-outline-max-offset: 8px;
+
+    outline: var(--tutorial-focus-outline-width) solid var(--outline-active-color);
+    outline-offset: var(--focus-outline-min-offset);
+
+    &:not(.turnOffPulse) {
+      animation: focusOutline var(--tutorial-focus-animation);
+    }
+  }
+
+  .focusedPolygonForTutorial {
+    fill: none;
+    stroke: var(--outline-active-color);
+    stroke-width: var(--tutorial-focus-outline-width);
+    d: var(--focus-outline-narrow-d);
+    pointer-events: none;
+
+    &:not(.turnOffPulse) {
+      animation: polygonFocusOutline var(--tutorial-focus-animation);
+    }
+  }
+}
+
+@keyframes focusOutline {
+  0% {
+    outline-offset: var(--focus-outline-min-offset);
+    border-radius: 8px;
+  }
+
+  50% {
+    outline-offset: var(--focus-outline-max-offset);
+    border-radius: 4px;
+  }
+
+  100% {
+    outline-offset: var(--focus-outline-min-offset);
+    border-radius: 8px;
+  }
+}
+
+@keyframes polygonFocusOutline {
+  0% {
+    d: var(--focus-outline-narrow-d);
+  }
+
+  50% {
+    d: var(--focus-outline-wide-d);
+  }
+
+  100% {
+    d: var(--focus-outline-narrow-d);
+  }
+}

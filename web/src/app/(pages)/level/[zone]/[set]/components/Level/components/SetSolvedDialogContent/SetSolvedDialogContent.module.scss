@@ -1,0 +1,50 @@
+@use "@/styles/mixins" as *;
+
+.root {
+  .storyContainer {
+    flex-grow: 1;
+    flex-shrink: 0;
+    height: fit-content;
+    display: grid;
+
+    .sheetImage,
+    .story {
+      grid-area: 1 / 1;
+      width: 100%;
+      height: auto;
+    }
+
+    .sheetImage {
+      user-select: none;
+
+      @include isMobile {
+        display: none;
+      }
+    }
+
+    .story {
+      padding: adaptiveValue(16px, 80px);
+      color: #2b1818;
+      font-size: adaptiveValue(20px, 32px);
+      font-weight: bold;
+      font-family: 'Alexander', sans-serif;
+      line-height: 1;
+      text-shadow: 0 0 20px #b37d7d;
+
+      @include isMobile {
+        background-color: #F1E9D2;
+      }
+    }
+  }
+
+  .actions {
+    @include isDesktop {
+      align-self: center;
+      max-width: 100%;
+
+      &:has(> :nth-child(2)) {
+        min-width: 400px;
+      }
+    }
+  }
+}

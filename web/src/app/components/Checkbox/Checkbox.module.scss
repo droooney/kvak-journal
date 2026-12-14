@@ -1,0 +1,85 @@
+@use "@/styles/mixins" as *;
+
+.input {
+  display: none;
+
+  + .checkboxContainer .checkbox {
+    --checkbox-background: var(--surface);
+
+    border: 1px solid var(--border);
+    background-color: var(--checkbox-background);
+  }
+
+  &:checked {
+    + .checkboxContainer .checkbox {
+      .icon {
+        color: #fff;
+      }
+    }
+
+    &:not(:disabled) {
+      + .checkboxContainer .checkbox {
+        --checkbox-background: var(--surface-active);
+      }
+    }
+
+    &:disabled {
+      + .checkboxContainer .checkbox {
+        --checkbox-background: var(--surface-disabled);
+      }
+    }
+  }
+
+  &:not(:disabled) {
+    + .checkboxContainer .checkbox {
+      &:hover {
+        filter: brightness(themeValue(0.9, 1.2));
+      }
+    }
+  }
+}
+
+.icon {
+  @include withTransition();
+
+  --icon-size: 20px;
+}
+
+.checkbox {
+  @include withTransition();
+
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  outline: none;
+}
+
+.checkboxContainer {
+  flex-shrink: 0;
+  align-self: flex-start;
+  width: 24px;
+  height: 24px;
+}
+
+.label {
+  align-self: center;
+  min-width: 0;
+}
+
+.root {
+  flex-grow: 0;
+  flex-shrink: 0;
+  display: flex;
+  gap: 8px;
+
+  &:not(.disabled) {
+    cursor: var(--cursor-pointer);
+  }
+
+  &.disabled {
+    cursor: var(--cursor-not-allowed);
+  }
+}

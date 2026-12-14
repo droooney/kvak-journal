@@ -1,0 +1,44 @@
+.alignItems {
+  &_start {
+    align-items: start;
+  }
+
+  &_center {
+    align-items: center;
+  }
+
+  &_end {
+    align-items: end;
+  }
+
+  &_stretch {
+    align-items: stretch;
+  }
+}
+
+.justifyItems {
+  &_start {
+    justify-items: start;
+  }
+
+  &_center {
+    justify-items: center;
+  }
+
+  &_end {
+    justify-items: end;
+  }
+
+  &_stretch {
+    justify-items: stretch;
+  }
+}
+
+.root {
+  display: grid;
+
+  > * {
+    min-width: 0;
+    min-height: 0;
+  }
+}

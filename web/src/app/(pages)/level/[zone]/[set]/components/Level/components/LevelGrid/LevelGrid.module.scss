@@ -1,0 +1,14 @@
+@use "@/styles/mixins" as *;
+
+.root {
+  aspect-ratio: var(--grid-width) / var(--grid-height);
+  overflow: visible;
+
+  .border {
+    @include withTransition($duration: 100ms);
+
+    &:not(.active) {
+      opacity: 0;
+    }
+  }
+}

@@ -1,0 +1,7 @@
+@use "@/styles/mixins" as *;
+
+.root {
+  align-self: center;
+  width: adaptiveValue(100%, 80%);
+  padding: 8px 0;
+}

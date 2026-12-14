@@ -1,0 +1,42 @@
+{
+  "name": "web",
+  "version": "2026.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npm run generateMapInfo && next dev -p 5545 -H 0.0.0.0",
+    "build": "npm run generateMapInfo && next build",
+    "start": "next start -p 5545 -H 0.0.0.0",
+    "lint": "eslint",
+    "typecheck": "next typegen && tsc --noEmit",
+    "generateMapInfo": "tsx scripts/generateMapInfo.ts"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "^5.104.1",
+    "@trpc/client": "^11.19.0",
+    "@trpc/tanstack-react-query": "^11.19.0",
+    "@types/js-cookie": "^3.0.6",
+    "@yr/catmull-rom-spline": "^1.0.3",
+    "clsx": "^2.1.1",
+    "howler": "^2.2.4",
+    "js-cookie": "^3.0.8",
+    "next": "^16.3.8",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "sass": "^1.93.3",
+    "tsx": "^4.23.15",
+    "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "@types/howler": "^2.2.13",
+    "@types/node": "^26.6.6",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "babel-plugin-react-compiler": "^1.0.0",
+    "eslint": "^9",
+    "eslint-config-next": "^16.2.9",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-import": "^2.32.0",
+    "typescript": "^6.0.3"
+  }
+}
