@@ -1,7 +1,6 @@
 'use client';
 
 import clsx from 'clsx';
-import { NEIGHBOR_OFFSETS } from 'constants/game';
 import { isEqual, isMatch } from 'lodash';
 import Image from 'next/image';
 import {
@@ -15,10 +14,11 @@ import {
   useRef,
   useState,
 } from 'react';
-import { BiomeType, Grid, ObjectType } from 'types/animalGame';
-import { getCellCoordinate, getGridSize } from 'utilities/game/grid';
-import { ExampleGrids } from 'utilities/game/gridFiles';
-import { SimpleSolution, Solver } from 'utilities/game/solver/Solver';
+import { NEIGHBOR_OFFSETS } from 'shared/constants/game';
+import { BiomeType, Grid, ObjectType } from 'shared/types/game';
+import { getCellCoordinate, getGridSize } from 'shared/utils/game/grid';
+import { ExampleGrids } from 'shared/utils/game/gridFiles';
+import { SimpleSolution, Solver } from 'shared/utils/game/solver/Solver';
 import z from 'zod';
 
 import styles from './Solution.module.scss';

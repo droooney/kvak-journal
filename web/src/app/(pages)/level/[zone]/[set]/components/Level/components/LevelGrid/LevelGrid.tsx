@@ -1,9 +1,9 @@
 import clsx from 'clsx';
 import { isEqual } from 'lodash';
 import { FC, ReactNode } from 'react';
-import { BiomeType, Grid } from 'types/animalGame';
-import { getGridSize } from 'utilities/game/grid';
-import { GridError } from 'utilities/game/solver/Solver';
+import { BiomeType, Grid } from 'shared/types/game';
+import { getGridSize } from 'shared/utils/game/grid';
+import { GridError } from 'shared/utils/game/solver/Solver';
 
 import styles from './LevelGrid.module.scss';
 

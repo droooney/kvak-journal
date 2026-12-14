@@ -1,7 +1,7 @@
 import { createTRPCClient, httpLink, routerType } from '@trpc/client';
-import { SERVER_PORT } from 'constants/server';
 import { ReadonlyHeaders } from 'next/dist/server/web/spec-extension/adapters/headers';
-import { AppRouter } from 'server/appRouter';
+import type { AppRouter } from 'shared/api/appRouter';
+import { SERVER_PORT } from 'shared/constants/server';
 
 export function makeTrpcClient(headers?: ReadonlyHeaders) {
   const clientHeaders = new Headers(headers);

@@ -1,10 +1,10 @@
 import path from 'node:path';
 
-import { SETS_IN_ZONES } from 'constants/game';
 import { XMLParser } from 'fast-xml-parser';
 import fs from 'fs-extra';
-import { Xml } from 'types/xml';
-import { traverseXml } from 'utilities/game/xml';
+import { SETS_IN_ZONES } from 'shared/constants/game';
+import { Xml } from 'shared/types/xml';
+import { traverseXml } from 'shared/utils/game/xml';
 
 const generatedDir = path.resolve('./src/generated');
 

@@ -2,7 +2,6 @@
 
 import spline from '@yr/catmull-rom-spline';
 import clsx from 'clsx';
-import { ALL_ZONES_COUNT, SETS_IN_ZONES } from 'constants/game';
 import { isEqual, times } from 'lodash';
 import Link from 'next/link';
 import {
@@ -13,7 +12,8 @@ import {
   useRef,
   useState,
 } from 'react';
-import { AppKvakJournalUserData } from 'server/appRouter/endpoints';
+import { AppKvakJournalUserData } from 'shared/api/appRouter/endpoints';
+import { ALL_ZONES_COUNT, SETS_IN_ZONES } from 'shared/constants/game';
 import z from 'zod';
 
 import styles from './Map.module.scss';
@@ -30,7 +30,6 @@ import { CircleCheckIcon } from '@/common/components/icons/CircleCheckIcon';
 import { CircleDashedPercentageIcon } from '@/common/components/icons/CircleDashedPercentageIcon';
 import { MaximizeIcon } from '@/common/components/icons/MaximizeIcon';
 import { MaximizeOffIcon } from '@/common/components/icons/MaximizeOffIcon';
-import { PuzzleIcon } from '@/common/components/icons/PuzzleIcon';
 import { SettingsIcon } from '@/common/components/icons/SettingsIcon';
 import { ZoomInIcon } from '@/common/components/icons/ZoomInIcon';
 import { ZoomOutIcon } from '@/common/components/icons/ZoomOutIcon';
@@ -132,9 +131,6 @@ export const Map: FC<MapProps> = (props) => {
   const [isZoomOutEnabled, setIsZoomOutEnabled] = useState(true);
   const [grabbed, setGrabbed] = useState(false);
   const settingsDialog = useDialog();
-  const setNotAvailableDialog = useDialog({
-    type: 'error',
-  });
   const setDoesntExistDialog = useDialog({
     type: 'error',
   });
@@ -536,8 +532,7 @@ export const Map: FC<MapProps> = (props) => {
                       const setNumber = setIndex + 1;
                       const setInfo = userInfo.setsInfo.find(({ id }) => id === `${zoneNumber}x${setNumber}`);
                       const isAvailable =
-                        (!setInfo || setInfo.isAvailable) &&
-                        (userInfo.availableSetsCount > 0 || setInfo?.isSolved || setInfo?.isAttempted);
+                        (!setInfo || setInfo.isAvailable) && (setInfo?.isSolved || setInfo?.isAttempted);
 
                       return (
                         <Link
@@ -563,14 +558,6 @@ export const Map: FC<MapProps> = (props) => {
                               return;
                             }
 
-                            if (userInfo.availableSetsCount === 0 && !setInfo?.isSolved && !setInfo?.isAttempted) {
-                              e.preventDefault();
-
-                              setNotAvailableDialog.open();
-
-                              return;
-                            }
-
                             tap2Sfx.play();
                           }}
                         >
@@ -591,14 +578,6 @@ export const Map: FC<MapProps> = (props) => {
 
         {viewedIntroduction && isHydrated && userInfo.setsInfo.some(({ isAttempted }) => isAttempted) && (
           <Flex className={styles.info} direction="column" gap={1}>
-            <Flex gap={2} alignItems="center">
-              <PuzzleIcon />
-
-              <Text>
-                Зон для решения: <b>{userInfo.availableSetsCount + inProgressSetsCount}</b>
-              </Text>
-            </Flex>
-
             <Flex gap={2} alignItems="center">
               <CircleDashedPercentageIcon />
 
@@ -687,13 +666,6 @@ export const Map: FC<MapProps> = (props) => {
 
       <Dialog title="Настройки" width={600} {...settingsDialog.componentProps}>
         <SettingsDialogContent />
-      </Dialog>
-
-      <Dialog title="Зона недоступна" width={600} {...setNotAvailableDialog.componentProps}>
-        <Text>
-          В данный момент открыто слишком много зон. Каждый день вы можете открыть 1 дополнительную новую зону.
-          Следующая зона появится завтра.
-        </Text>
       </Dialog>
 
       <Dialog title="Зона не найдена" width={600} {...setDoesntExistDialog.componentProps}>

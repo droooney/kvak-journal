@@ -1,6 +1,5 @@
-import { Record } from '@prisma/client/runtime/client';
 import { StaticImageData } from 'next/image';
-import { BiomeType, ObjectType } from 'types/animalGame';
+import { BiomeType, ObjectType } from 'shared/types/game';
 
 import BirdImage from '@/images/animals/Bird.webp';
 import CrocodileImage from '@/images/animals/Crocodile.webp';

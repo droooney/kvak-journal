@@ -1,4 +1,4 @@
-import { BiomeType } from 'types/animalGame';
+import { BiomeType } from 'shared/types/game';
 import { z } from 'zod';
 
 export const LevelCell = z.object({

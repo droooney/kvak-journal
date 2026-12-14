@@ -20,11 +20,7 @@
     ],
     "paths": {
       "@/*": ["./src/*"],
-      "constants/*": ["../constants/*"],
-      "db/*": ["../prisma/*"],
-      "server/*": ["../server/*"],
-      "types/*": ["../types/*"],
-      "utilities/*": ["../utilities/*"]
+      "shared/*": ["../shared/*"],
     }
   },
   "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts", ".next/dev/types/**/*.ts", "**/*.mts"],

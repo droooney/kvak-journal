@@ -1,16 +1,2 @@
 .idea
 node_modules
-
-crt
-
-/*.env
-!/.example.env
-!/.secret.example.env
-
-prisma/db
-prisma/generated
-
-tiled/Tiled.tiled-session
-tiled/Maps/**/*.tmx
-!tiled/Maps/*/Level.tmx
-!tiled/Maps/*/Solution.tmx

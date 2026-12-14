@@ -1,7 +1,7 @@
 import clsx from 'clsx';
 import Image from 'next/image';
 import { FC } from 'react';
-import { BiomeType, ObjectType } from 'types/animalGame';
+import { BiomeType, ObjectType } from 'shared/types/game';
 
 import styles from './Rules.module.scss';
 

@@ -1,5 +1,5 @@
 import { ReactNode } from 'react';
-import { BiomeType, Grid, ObjectType } from 'types/animalGame';
+import { BiomeType, Grid, ObjectType } from 'shared/types/game';
 
 import { ClickActionType, EditMode } from '@/app/(pages)/level/[zone]/[set]/components/Level/components/Solution';
 import {

@@ -1,5 +1,5 @@
-import { NEIGHBOR_OFFSETS } from 'constants/game';
-import { Grid, GridCell } from 'types/animalGame';
+import { NEIGHBOR_OFFSETS } from 'shared/constants/game';
+import { Grid, GridCell } from 'shared/types/game';
 
 import {
   LevelArea,

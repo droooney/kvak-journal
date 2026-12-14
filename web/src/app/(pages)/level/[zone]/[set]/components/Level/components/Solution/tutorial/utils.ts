@@ -1,4 +1,4 @@
-import { BiomeType } from 'types/animalGame';
+import { BiomeType } from 'shared/types/game';
 
 import {
   MapPolygonPoint,

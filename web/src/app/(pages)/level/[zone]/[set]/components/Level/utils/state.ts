@@ -1,7 +1,7 @@
 import { isEqual } from 'lodash';
-import { Grid, GridMap } from 'types/animalGame';
-import { getCellCoordinate, getLegalBiomeType } from 'utilities/game/grid';
-import { SimpleSolution, Solver } from 'utilities/game/solver/Solver';
+import { Grid, GridMap } from 'shared/types/game';
+import { getCellCoordinate, getLegalBiomeType } from 'shared/utils/game/grid';
+import { SimpleSolution, Solver } from 'shared/utils/game/solver/Solver';
 
 import { LevelArea, LevelBorder, LevelState } from '@/app/(pages)/level/[zone]/[set]/components/Level/types';
 import {

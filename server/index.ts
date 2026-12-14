@@ -3,10 +3,9 @@ import { promisify } from 'node:util';
 import { createHTTPServer } from '@trpc/server/adapters/standalone';
 import colors from 'colors/safe';
 import cors from 'cors';
-import { appRouter } from 'server/appRouter';
-import { createContext } from 'server/context';
-
-import { SERVER_PORT } from '@/constants/server';
+import { appRouter } from 'shared/api/appRouter';
+import { createContext } from 'shared/api/context';
+import { SERVER_PORT } from 'shared/constants/server';
 
 const server = createHTTPServer({
   middleware: cors({

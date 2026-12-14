@@ -1,9 +1,9 @@
 import clsx from 'clsx';
 import Image from 'next/image';
 import { FC, ReactNode, useLayoutEffect, useRef, useState } from 'react';
-import { BiomeType, Grid as GridType, ObjectType } from 'types/animalGame';
-import { ExampleGrids } from 'utilities/game/gridFiles';
-import { Solver } from 'utilities/game/solver/Solver';
+import { BiomeType, Grid as GridType, ObjectType } from 'shared/types/game';
+import { ExampleGrids } from 'shared/utils/game/gridFiles';
+import { Solver } from 'shared/utils/game/solver/Solver';
 
 import styles from './StartingRules.module.scss';
 

@@ -1,0 +1,4 @@
+Tiled.tiled-session
+Maps/**/*.tmx
+!Maps/*/Level.tmx
+!Maps/*/Solution.tmx

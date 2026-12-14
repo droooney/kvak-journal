@@ -1,6 +1,6 @@
 import clsx from 'clsx';
 import { FC } from 'react';
-import { ObjectType } from 'types/animalGame';
+import { ObjectType } from 'shared/types/game';
 
 import styles from './CellObject.module.scss';
 

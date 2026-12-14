@@ -1,7 +1,7 @@
 import clsx from 'clsx';
 import Image from 'next/image';
 import { FC } from 'react';
-import { parseSetId } from 'utilities/game/level';
+import { parseSetId } from 'shared/utils/game/level';
 
 import SheetImage from './images/Sheet.png';
 import styles from './SetSolvedDialogContent.module.scss';

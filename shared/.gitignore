@@ -1,0 +1,7 @@
+.idea
+node_modules
+
+*.env
+!.example.env
+
+prisma/generated

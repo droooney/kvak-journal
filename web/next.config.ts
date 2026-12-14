@@ -1,8 +1,9 @@
 import * as os from 'node:os';
+import path from 'node:path';
 
-import { SERVER_PORT } from 'constants/server';
 import flatMap from 'lodash/flatMap';
 import type { NextConfig } from 'next';
+import { SERVER_PORT } from 'shared/constants/server';
 
 import { isDefined } from '@/common/utils/is';
 
@@ -14,6 +15,7 @@ const nextConfig: NextConfig = {
     agentUpgrade: false,
   },
   turbopack: {
+    root: path.resolve(__dirname, '..'),
     // root: process.cwd(),
     rules: {
       '*.mp3': {

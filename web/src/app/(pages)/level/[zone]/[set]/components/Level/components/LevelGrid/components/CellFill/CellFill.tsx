@@ -1,6 +1,6 @@
 import clsx from 'clsx';
 import { FC, useId } from 'react';
-import { BiomeType, Grid, ObjectType } from 'types/animalGame';
+import { BiomeType, Grid, ObjectType } from 'shared/types/game';
 
 import styles from './CellFill.module.scss';
 

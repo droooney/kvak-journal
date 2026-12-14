@@ -1,4 +1,4 @@
-import { BiomeType, ObjectType } from 'types/animalGame';
+import { BiomeType, ObjectType } from 'shared/types/game';
 
 export const CELL_SIZE = 100;
 

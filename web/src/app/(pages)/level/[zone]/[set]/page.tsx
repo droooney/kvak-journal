@@ -1,10 +1,10 @@
-import { LEVELS_IN_SET } from 'constants/game';
 import { times } from 'lodash';
 import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
-import { SetInfo } from 'server/appRouter/endpoints';
-import { Grid } from 'types/animalGame';
-import { getExampleGrids, parseMap } from 'utilities/game/gridFiles';
+import { SetInfo } from 'shared/api/appRouter/endpoints';
+import { LEVELS_IN_SET } from 'shared/constants/game';
+import { Grid } from 'shared/types/game';
+import { getExampleGrids, parseMap } from 'shared/utils/game/gridFiles';
 
 import { Level } from '@/app/(pages)/level/[zone]/[set]/components/Level';
 import { urls } from '@/app/constants/urls';

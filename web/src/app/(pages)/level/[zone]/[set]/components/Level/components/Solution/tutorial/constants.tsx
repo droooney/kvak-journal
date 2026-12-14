@@ -1,5 +1,5 @@
 import { isEqual } from 'lodash';
-import { BiomeType, ObjectType } from 'types/animalGame';
+import { BiomeType, ObjectType } from 'shared/types/game';
 
 import { DEFAULT_COLORS } from '@/app/(pages)/level/[zone]/[set]/components/Level/components/Solution/constants';
 import {

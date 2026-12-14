@@ -2,7 +2,7 @@
 
 import { useMutation } from '@tanstack/react-query';
 import { FC, useState } from 'react';
-import { ExampleGrids } from 'utilities/game/gridFiles';
+import { ExampleGrids } from 'shared/utils/game/gridFiles';
 
 import { LevelSolvedDialogContent } from '@/app/(pages)/level/[zone]/[set]/components/Level/components/LevelSolvedDialogContent';
 import { Rules } from '@/app/(pages)/level/[zone]/[set]/components/Level/components/Rules';
