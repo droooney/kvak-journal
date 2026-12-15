@@ -71,11 +71,11 @@ export const login = publicProcedure
   .mutation(async ({ ctx, input }) => {
     const { idToken } = input;
 
-    ctx.session.userId = await withRetries({
+    const telegramUserId = await withRetries({
       retriesCount: 5,
       timeout: 500,
       task: () =>
-        new Promise((resolve, reject) => {
+        new Promise<number>((resolve, reject) => {
           jwt.verify(
             idToken,
             (header, callback) => {
@@ -129,6 +129,20 @@ export const login = publicProcedure
         }),
     });
 
+    const user = await prisma.kvakJournalUser.upsert({
+      where: {
+        authType: 'telegram',
+        telegramUserId,
+      },
+      create: {
+        authType: 'telegram',
+        telegramUserId,
+      },
+      update: {},
+    });
+
+    ctx.session.userId = user.id;
+
     await ctx.saveSession();
   });
 
@@ -173,13 +187,13 @@ export const attemptSet = publicProcedure
 
     await prisma.kvakJournalSetData.upsert({
       where: {
-        telegramUserId_setId: {
-          telegramUserId: userId,
+        userId_setId: {
+          userId,
           setId,
         },
       },
       create: {
-        telegramUserId: userId,
+        userId,
         setId,
         isAttempted: true,
       },
@@ -227,13 +241,13 @@ export const solveLevel = publicProcedure
 
       await prisma.kvakJournalLevelData.upsert({
         where: {
-          telegramUserId_levelId: {
-            telegramUserId: userId,
+          userId_levelId: {
+            userId,
             levelId,
           },
         },
         create: {
-          telegramUserId: userId,
+          userId,
           levelId,
           isSolved: true,
         },

@@ -12,7 +12,7 @@ await redisClient.connect();
 
 const redisStore = new RedisStore({
   client: redisClient,
-  prefix: 'kvak_journal:',
+  prefix: 'kvak_journal2:',
 });
 
 const sessionMiddleware = session({

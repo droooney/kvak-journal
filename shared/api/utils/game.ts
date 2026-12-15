@@ -45,12 +45,12 @@ export async function findKvakJournalUserData(userId: number): Promise<AppKvakJo
   const [setsData, levelsData] = await Promise.all([
     prisma.kvakJournalSetData.findMany({
       where: {
-        telegramUserId: userId,
+        userId,
       },
     }),
     prisma.kvakJournalLevelData.findMany({
       where: {
-        telegramUserId: userId,
+        userId,
       },
     }),
   ]);

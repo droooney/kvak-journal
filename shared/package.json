@@ -4,6 +4,7 @@
   "description": "",
   "type": "module",
   "scripts": {
+    "migrate": "prisma migrate dev && prisma generate",
     "lint": "eslint",
     "typecheck": "tsc --noEmit"
   },

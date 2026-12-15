@@ -7,18 +7,28 @@ datasource db {
   provider = "postgresql"
 }
 
-model KvakJournalLevelData {
-  telegramUserId Int
-  levelId        String
-  isSolved       Boolean @default(false)
+enum KvakJournalAuthType {
+  telegram
+}
 
-  @@unique([telegramUserId, levelId])
+model KvakJournalUser {
+  id             Int                 @id @default(autoincrement())
+  authType       KvakJournalAuthType
+  telegramUserId Int?                @unique
+}
+
+model KvakJournalLevelData {
+  userId   Int
+  levelId  String
+  isSolved Boolean @default(false)
+
+  @@unique([userId, levelId])
 }
 
 model KvakJournalSetData {
-  telegramUserId Int
-  setId          String
-  isAttempted    Boolean @default(false)
+  userId      Int
+  setId       String
+  isAttempted Boolean @default(false)
 
-  @@unique([telegramUserId, setId])
+  @@unique([userId, setId])
 }
