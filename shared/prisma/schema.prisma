@@ -9,12 +9,14 @@ datasource db {
 
 enum KvakJournalAuthType {
   telegram
+  google
 }
 
 model KvakJournalUser {
   id             Int                 @id @default(autoincrement())
   authType       KvakJournalAuthType
-  telegramUserId Int?                @unique
+  telegramUserId String?             @unique
+  googleUserId   String?             @unique
 }
 
 model KvakJournalLevelData {

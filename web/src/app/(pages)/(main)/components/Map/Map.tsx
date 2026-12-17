@@ -531,8 +531,7 @@ export const Map: FC<MapProps> = (props) => {
                     {zone.setsCoordinates.map(({ x, y }, setIndex) => {
                       const setNumber = setIndex + 1;
                       const setInfo = userInfo.setsInfo.find(({ id }) => id === `${zoneNumber}x${setNumber}`);
-                      const isAvailable =
-                        (!setInfo || setInfo.isAvailable) && (setInfo?.isSolved || setInfo?.isAttempted);
+                      const isAvailable = !setInfo || setInfo.isAvailable;
 
                       return (
                         <Link

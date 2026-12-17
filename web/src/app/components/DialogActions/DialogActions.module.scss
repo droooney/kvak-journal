@@ -3,11 +3,19 @@
 .root {
   flex-shrink: 0;
 
-  @include isMobile {
-    grid-template-rows: repeat(var(--actions-count), 1fr);
+  @include isDesktop {
+    &.direction {
+      &_row {
+        grid-template-columns: repeat(var(--actions-count), 1fr);
+      }
+
+      &_column {
+        grid-template-rows: repeat(var(--actions-count), 1fr);
+      }
+    }
   }
 
-  @include isDesktop {
-    grid-template-columns: repeat(var(--actions-count), 1fr);
+  @include isMobile {
+    grid-template-rows: repeat(var(--actions-count), 1fr);
   }
 }

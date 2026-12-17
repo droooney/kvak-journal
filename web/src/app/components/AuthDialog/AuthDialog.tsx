@@ -14,60 +14,37 @@ import { LoadingButton } from '@/app/components/LoadingButton';
 import { Text } from '@/app/components/Text';
 import { useTRPC } from '@/app/trpc/browser';
 import { Flex } from '@/common/components/Flex';
+import { BrandGoogleFilledIcon } from '@/common/components/icons/BrandGoogleFilledIcon';
 import { BrandTelegramIcon } from '@/common/components/icons/BrandTelegramIcon';
 import { WithClassName } from '@/common/types/react';
 
 type AuthDialogProps = WithClassName & {
   telegramClientId: number;
-  noAuthLogin: boolean;
+  googleClientId: string;
 };
 
-declare global {
-  interface Window {
-    onTelegramAuthCompleted?: (data: unknown) => void;
-  }
-}
-
 export const AuthDialog: FC<AuthDialogProps> = (props) => {
-  const { className, telegramClientId, noAuthLogin: propsNoAuthLogin } = props;
+  const { className, telegramClientId, googleClientId } = props;
 
   const [isError, setIsError] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
-  const [isPending, setIsPending] = useState(false);
+  const [isTelegramPending, setIsTelegramPending] = useState(false);
+  const [isGooglePending, setIsGooglePending] = useState(false);
 
   const router = useRouter();
 
   const trpc = useTRPC();
-  const { mutateAsync: noAuthLogin } = useMutation(trpc.noAuthLogin.mutationOptions());
-  const { mutateAsync: login } = useMutation(trpc.login.mutationOptions());
+  const { mutateAsync: telegramLogin } = useMutation(trpc.telegramLogin.mutationOptions());
+  const { mutateAsync: googleLogin } = useMutation(trpc.googleLogin.mutationOptions());
 
-  const handleNoAuthLogin = useCallback(async () => {
+  const isPending = isTelegramPending || isGooglePending;
+
+  const handleTelegramLogin = useCallback(async () => {
     if (isPending) {
       return;
     }
 
-    setIsPending(true);
-
-    // eslint-disable-next-line react-hooks/todo
-    try {
-      await noAuthLogin();
-
-      setIsSuccess(true);
-
-      router.refresh();
-    } catch (err) {
-      setIsError(true);
-    } finally {
-      setIsPending(false);
-    }
-  }, [isPending, noAuthLogin, router]);
-
-  const handleLogin = useCallback(async () => {
-    if (isPending) {
-      return;
-    }
-
-    setIsPending(true);
+    setIsTelegramPending(true);
 
     // eslint-disable-next-line react-hooks/todo
     try {
@@ -94,7 +71,7 @@ export const AuthDialog: FC<AuthDialogProps> = (props) => {
         return;
       }
 
-      await login({
+      await telegramLogin({
         idToken: parsed.data.id_token,
       });
 
@@ -104,9 +81,58 @@ export const AuthDialog: FC<AuthDialogProps> = (props) => {
     } catch (err) {
       setIsError(true);
     } finally {
-      setIsPending(false);
+      setIsTelegramPending(false);
     }
-  }, [isPending, login, router, telegramClientId]);
+  }, [isPending, telegramLogin, router, telegramClientId]);
+
+  const handleGoogleLogin = useCallback(async () => {
+    if (isPending) {
+      return;
+    }
+
+    setIsGooglePending(true);
+
+    // eslint-disable-next-line react-hooks/todo
+    try {
+      const { promise, resolve, reject } = Promise.withResolvers();
+
+      window.google.accounts.id.initialize({
+        client_id: googleClientId,
+        callback: resolve,
+      });
+      window.google.accounts.id.prompt((notification) => {
+        if (notification.isSkippedMoment()) {
+          reject();
+        }
+      });
+
+      const credentialResponse = await promise;
+
+      const parsed = z
+        .object({
+          credential: z.string(),
+        })
+        .safeParse(credentialResponse);
+
+      if (!parsed.success) {
+        setIsError(true);
+
+        return;
+      }
+
+      await googleLogin({
+        credential: parsed.data.credential,
+      });
+
+      setIsSuccess(true);
+
+      router.refresh();
+    } catch (err) {
+      setIsError(true);
+    } finally {
+      setIsGooglePending(false);
+    }
+  }, [googleClientId, googleLogin, isPending, router]);
 
   return (
     <Dialog
@@ -130,13 +156,13 @@ export const AuthDialog: FC<AuthDialogProps> = (props) => {
         </Text>
 
         {!isSuccess && (
-          <DialogActions>
-            <LoadingButton
-              isLoading={isPending}
-              iconLeft={<BrandTelegramIcon />}
-              onClick={propsNoAuthLogin ? handleNoAuthLogin : handleLogin}
-            >
+          <DialogActions direction="column">
+            <LoadingButton isLoading={isTelegramPending} iconLeft={<BrandTelegramIcon />} onClick={handleTelegramLogin}>
               Зайти с Telegram
+            </LoadingButton>
+
+            <LoadingButton isLoading={isGooglePending} iconLeft={<BrandGoogleFilledIcon />} onClick={handleGoogleLogin}>
+              Зайти с Google
             </LoadingButton>
           </DialogActions>
         )}

@@ -75,6 +75,10 @@
 
       inset: var(--bubble-two-inset);
     }
+
+    svg {
+      vertical-align: text-bottom;
+    }
   }
 
   @include isMobile {

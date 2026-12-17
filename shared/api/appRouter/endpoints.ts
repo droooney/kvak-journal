@@ -1,6 +1,4 @@
 import { TRPCError } from '@trpc/server';
-import jwt from 'jsonwebtoken';
-import jwksClient from 'jwks-rsa';
 import { z } from 'zod';
 
 import prisma from '../../prisma/prisma';
@@ -8,8 +6,8 @@ import { parseMap } from '../../utils/game/gridFiles';
 import { parseSetId } from '../../utils/game/level';
 import { SimpleSolution, Solver } from '../../utils/game/solver/Solver';
 import { isDefined } from '../../utils/is';
-import { withRetries } from '../../utils/promise';
 import { publicProcedure } from '../trpc';
+import { AuthTokenParser } from '../utils/AuthTokenParser';
 import { findKvakJournalUserData, isSetAvailable } from '../utils/game';
 
 import { SolveResult } from './types';
@@ -35,8 +33,22 @@ export type AppKvakJournalUserData = {
   setsInfo: SetInfo[];
 };
 
-const client = jwksClient({
+const telegramAuthTokenParser = new AuthTokenParser({
   jwksUri: 'https://oauth.telegram.org/.well-known/jwks.json',
+  issuer: 'https://oauth.telegram.org',
+  audience: process.env.KVAK_TELEGRAM_CLIENT_ID ?? '',
+  tokenDataSchema: z.object({
+    id: z.string(),
+  }),
+});
+
+const googleAuthTokenParser = new AuthTokenParser({
+  jwksUri: 'https://www.googleapis.com/oauth2/v3/certs',
+  issuer: 'https://accounts.google.com',
+  audience: process.env.KVAK_GOOGLE_CLIENT_ID ?? '',
+  tokenDataSchema: z.object({
+    sub: z.string(),
+  }),
 });
 
 export const getUserInfo = publicProcedure.query(async ({ ctx }): Promise<AppKvakJournalUserData | null> => {
@@ -49,20 +61,7 @@ export const getUserInfo = publicProcedure.query(async ({ ctx }): Promise<AppKva
   return await findKvakJournalUserData(userId);
 });
 
-export const noAuthLogin = publicProcedure.mutation(async ({ ctx }) => {
-  if (process.env.NO_AUTH !== 'true') {
-    throw new TRPCError({
-      code: 'FORBIDDEN',
-    });
-  }
-
-  // TODO: find first in db
-  ctx.session.userId = 1;
-
-  await ctx.saveSession();
-});
-
-export const login = publicProcedure
+export const telegramLogin = publicProcedure
   .input(
     z.object({
       idToken: z.string(),
@@ -71,63 +70,7 @@ export const login = publicProcedure
   .mutation(async ({ ctx, input }) => {
     const { idToken } = input;
 
-    const telegramUserId = await withRetries({
-      retriesCount: 5,
-      timeout: 500,
-      task: () =>
-        new Promise<number>((resolve, reject) => {
-          jwt.verify(
-            idToken,
-            (header, callback) => {
-              client.getSigningKey(header.kid, function (err, key) {
-                if (err || !key) {
-                  callback(err);
-                } else {
-                  callback(null, key.getPublicKey());
-                }
-              });
-            },
-            {
-              algorithms: ['RS256'],
-              ignoreExpiration: false,
-              audience: process.env.KVAK_CLIENT_ID,
-              issuer: 'https://oauth.telegram.org',
-              complete: true,
-            },
-            (err, decoded) => {
-              if (err || !decoded) {
-                console.log('auth error', err);
-
-                reject(
-                  new TRPCError({
-                    code: 'BAD_REQUEST',
-                  }),
-                );
-
-                return;
-              }
-
-              const parsed = z
-                .object({
-                  id: z.string().transform(Number),
-                })
-                .safeParse(decoded.payload);
-
-              if (!parsed.success || Number.isNaN(parsed.data.id)) {
-                reject(
-                  new TRPCError({
-                    code: 'BAD_REQUEST',
-                  }),
-                );
-
-                return;
-              }
-
-              resolve(parsed.data.id);
-            },
-          );
-        }),
-    });
+    const { id: telegramUserId } = await telegramAuthTokenParser.parse(idToken);
 
     const user = await prisma.kvakJournalUser.upsert({
       where: {
@@ -137,6 +80,34 @@ export const login = publicProcedure
       create: {
         authType: 'telegram',
         telegramUserId,
+      },
+      update: {},
+    });
+
+    ctx.session.userId = user.id;
+
+    await ctx.saveSession();
+  });
+
+export const googleLogin = publicProcedure
+  .input(
+    z.object({
+      credential: z.string(),
+    }),
+  )
+  .mutation(async ({ ctx, input }) => {
+    const { credential } = input;
+
+    const { sub: googleUserId } = await googleAuthTokenParser.parse(credential);
+
+    const user = await prisma.kvakJournalUser.upsert({
+      where: {
+        authType: 'google',
+        googleUserId,
+      },
+      create: {
+        authType: 'google',
+        googleUserId,
       },
       update: {},
     });
@@ -234,7 +205,7 @@ export const solveLevel = publicProcedure
     const isNew = await prisma.$transaction(async (prisma) => {
       const levelData = await prisma.kvakJournalLevelData.findFirst({
         where: {
-          telegramUserId: userId,
+          userId,
           levelId,
         },
       });

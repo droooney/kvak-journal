@@ -17,6 +17,7 @@ import {
   getTopLeftCornerCell,
 } from '@/app/(pages)/level/[zone]/[set]/components/Level/utils/level';
 import { drawBordersAroundArea } from '@/app/(pages)/level/[zone]/[set]/components/Level/utils/state';
+import { RightMouseButtonIcon } from '@/common/components/icons/RightMouseButtonIcon';
 import { isDefined } from '@/common/utils/is';
 
 const ZEBRA_CELL: LevelCell = { x: 1, y: 3 };
@@ -1129,7 +1130,11 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
       text: (
         <>
           Потрясающе! Теперь кликни по отмеченной клетке, чтобы удалить ее из области. Также в качестве альтернативы
-          можно стирать клетки с помощью правой клавиши мыши.
+          можно стирать клетки с помощью
+          <span title="Правая клавиша мыши">
+            <RightMouseButtonIcon />
+          </span>
+          .
         </>
       ),
     },

@@ -34,6 +34,7 @@ const RootLayout: NextLayout = async (props) => {
       <html lang="ru">
         <head>
           <script async src="https://oauth.telegram.org/js/telegram-login.js" />
+          <script async src="https://accounts.google.com/gsi/client"></script>
         </head>
 
         <body>
@@ -53,8 +54,8 @@ const RootLayout: NextLayout = async (props) => {
                 children
               ) : (
                 <AuthDialog
-                  telegramClientId={Number(process.env.KVAK_CLIENT_ID)}
-                  noAuthLogin={process.env.NO_AUTH === 'true'}
+                  telegramClientId={Number(process.env.KVAK_TELEGRAM_CLIENT_ID)}
+                  googleClientId={process.env.KVAK_GOOGLE_CLIENT_ID ?? ''}
                 />
               )}
             </Flex>
